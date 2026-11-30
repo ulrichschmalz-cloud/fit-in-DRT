@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rechtschreib- und Lesetraining</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ermutigend, ruhig, klar – ein Heft für ein Kind der 5. Klasse
+   IDEA: das linierte Übungsheft mit Silbenbögen in Blau und Rot
+   PICTURE: die Aufgabe selbst – große Lücke, große Wahlknöpfe, gefärbte Silben
+   COLOUR and TYPE: Heftweiß, Tintenblau #1747a6, Korrekturrot #c8102e, Leuchtgelb #ffd84d; Andika (Leseschrift)
+   LAYOUT: Kopf mit Modul-Leiste, eine ruhige Spalte bis 860px */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#14161c);--paper:light-dark(#ffffff,#1c1f27);--ink:light-dark(#1b1f2a,#e8e9ee);--soft:light-dark(#5b6170,#a7adbb);--line:light-dark(#d9e2f2,#2c3342);--blue:light-dark(#1747a6,#8db0ff);--red:light-dark(#c8102e,#ff7d8e);--yel:light-dark(#ffd84d,#7a6512);--ok:light-dark(#127a3a,#6fdc93);--okbg:light-dark(#e3f6ea,#173323);--badbg:light-dark(#fde8eb,#3a1c22);--warn:light-dark(#b35a00,#ffb366)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Andika,Verdana,"Segoe UI",sans-serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:22px max(5vw,16px) 0}
+:root[data-theme=dark] header,header{color:light-dark(#fff,#0b1020)}
+h1{font-size:clamp(28px,4.5vw,42px);line-height:1.08;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0 0 16px;opacity:.9;font-size:16px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+nav a{flex:none;color:inherit;text-decoration:none;padding:10px 14px;border-radius:12px 12px 0 0;font-size:16px;opacity:.85}
+nav a[aria-current=true]{background:var(--bg);color:var(--ink);opacity:1;font-weight:700}
+main{max-width:860px;margin:0 auto;padding:24px max(4vw,14px) 60px}
+h2{font-size:30px;line-height:1.1;margin:8px 0 10px}
+h3{font-size:20px;margin:30px 0 10px;color:var(--blue)}
+.goal{font-size:17px;color:var(--soft);margin:0 0 14px}
+.rule{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:6px 18px}
+.rule summary{cursor:pointer;font-weight:700;padding:8px 0;color:var(--blue)}
+.rule li{margin:4px 0}
+.badge{display:inline-grid;place-items:center;min-width:38px;height:30px;padding:0 6px;border:2px solid currentColor;border-radius:6px;font-weight:700;font-size:15px;margin-right:6px;vertical-align:middle}
+.item{background:var(--paper);border-bottom:2px solid var(--line);padding:14px 4px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center}
+.item:first-of-type{border-top:2px solid var(--line)}
+.nr{color:var(--soft);font-size:15px;width:2em;text-align:right}
+.sent{font-size:21px}
+.gap{display:inline-block;min-width:2.2em;border-bottom:3px solid var(--blue);text-align:center;font-weight:700;padding:0 4px;color:var(--blue)}
+.gap.ok{color:var(--ok);border-color:var(--ok);background:var(--okbg)}
+.row{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{font:inherit;font-size:18px;min-height:44px;min-width:52px;padding:6px 16px;border-radius:12px;border:2px solid var(--blue);background:var(--paper);color:var(--blue);cursor:pointer}
+button:hover{background:light-dark(#eef3ff,#22293a)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button.main{background:var(--blue);color:light-dark(#fff,#0b1020)}
+button.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+button.bad{border-color:var(--red);background:var(--badbg);color:var(--red)}
+button.spk{min-width:44px;padding:6px 10px;border-color:var(--line);color:var(--soft)}
+button:disabled{opacity:.55;cursor:default}
+input[type=text]{font:inherit;font-size:20px;min-height:44px;padding:4px 12px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:min(100%,280px)}
+input.ok{border-color:var(--ok);background:var(--okbg)}input.bad{border-color:var(--red);background:var(--badbg)}
+.fb{grid-column:2;font-size:16px;min-height:0}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--red)}.fb.hint{color:var(--warn)}
+.w{display:inline-block;border:2px dashed transparent;border-radius:8px;padding:0 3px;margin:0 -2px;cursor:pointer}
+.w:hover{border-color:var(--line)}.w.cap{background:light-dark(#fff3bf,#3d3510)}
+.w.ok{border-color:var(--ok)}.w.bad{border-color:var(--red)}
+.score{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:26px 0 0;padding:14px 18px;border-radius:14px;background:light-dark(#eef3ff,#1d2435);font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px}
+.card b{display:block;font-size:20px;margin:6px 0 4px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--ok)}
+.text{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:20px 22px;font-size:24px;line-height:2.05;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(2.05em - 2px),var(--line) calc(2.05em - 2px),var(--line) 2.05em);background-position:0 18px}
+.tw{border-radius:6px;padding:0 1px;cursor:default}
+.tw.read{background:var(--okbg);color:var(--ok)}.tw.skip{background:light-dark(#fff1de,#3a2a12);color:var(--warn)}.tw.err{background:var(--badbg);color:var(--red);text-decoration:underline wavy}
+.tw.next{outline:2px solid var(--yel)}
+.syl .s0{color:var(--blue)}.syl .s1{color:var(--red)}
+.tandem .tw{cursor:pointer}
+.panel{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.clock{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;min-width:4ch}
+.live{font-size:15px;color:var(--soft);min-height:1.6em}
+.note{font-size:15px;color:var(--soft);border-left:4px solid var(--yel);padding:4px 12px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:10px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.res{font-size:20px;margin:8px 0}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.shake{animation:shake .25s 2}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+@media(max-width:600px){body{font-size:17px}.sent{font-size:19px}.text{font-size:21px;padding:14px}h2{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mein Rechtschreib- und Lesetraining</h1>
+  <p class="sub">Kleine Portionen, jeden Tag 15 Minuten. Du darfst dir die Wörter vorlesen lassen.</p>
+  <nav id="nav"></nav>
+</header>
+<main id="view"></main>
+<script>
+const DATA = {"strat": {"S": "Silbe schwingen", "W": "Weiterschwingen (verlängern)", "A": "Ableiten", "M": "Merkwort", "R": "Regel"}, "modules": [{"id": "m1", "title": "g oder k? d oder t?", "strat": "A", "goal": "Ich höre den Unterschied zwischen weichen und harten Lauten und prüfe schwierige Fälle mit einem verwandten Wort.", "rule": ["Sprich das Wort langsam und deutlich in Silben – so, wie man es schreibt (Pilotsprache).", "Bei g/k im Anlaut hilft oft ein verwandtes Wort: kräftig ← Kraft, umkreisen ← Kreis.", "Am Wortende hilft Verlängern: das Hemd → die Hemden, der Hund → die Hunde.", "Endung beim Verb: er/sie/es … -t (er belohnt, sie lacht)."], "parts": [{"id": "m1a", "kind": "choice", "title": "A  g oder k?", "items": [["Mein Bruder ist sehr _räftig.", ["g", "k"], "k", "kräftig", "Kraft"], ["Das Raumschiff um_reist den Mond.", ["g", "k"], "k", "umkreist", "Kreis"], ["Hörst du, wie die _locke läutet?", ["G", "K"], "G", "Glocke", "Sprich deutlich: Glo-cke"], ["Der _ran hebt schwere Steine.", ["G", "K"], "K", "Kran", "Sprich deutlich: Kran"], ["Wir gehen in den _arten.", ["G", "K"], "G", "Garten", "der Garten – im Garten blühen Blumen"], ["Am Abend spielen wir _arten.", ["G", "K"], "K", "Karten", "die Spielkarte"], ["Auf dem _ipfel liegt noch Schnee.", ["G", "K"], "G", "Gipfel", "Merkwort: Gipfel"], ["Meine Oma ist eine _luge Frau.", ["g", "k"], "k", "kluge", "klug – die Klugheit"], ["Wir trinken Saft aus einem _las.", ["G", "K"], "G", "Glas", "die Gläser"], ["Der König trägt eine _rone.", ["G", "K"], "K", "Krone", "Sprich deutlich: Kro-ne"], ["Wir _aufen Brot beim Bäcker.", ["g", "k"], "k", "kaufen", "der Kauf"], ["Das Pferd frisst frisches _ras.", ["G", "K"], "G", "Gras", "die Gräser"]]}, {"id": "m1b", "kind": "choice", "title": "B  d oder t am Ende?", "items": [["Er belohn_ seinen Hund mit einem Leckerli.", ["d", "t"], "t", "belohnt", "er/sie/es … -t"], ["Das Hem_ ist frisch gebügelt.", ["d", "t"], "d", "Hemd", "die Hemden"], ["Wir wandern durch den Wal_.", ["d", "t"], "d", "Wald", "die Wälder"], ["Sie lach_ über den Witz.", ["d", "t"], "t", "lacht", "er/sie/es … -t"], ["Der Hun_ bellt laut.", ["d", "t"], "d", "Hund", "die Hunde"], ["Ihr Kleid ist bun_.", ["d", "t"], "t", "bunt", "bunte Kleider"], ["Mein Freun_ kommt mit.", ["d", "t"], "d", "Freund", "die Freunde"], ["Das Bro_ ist noch warm.", ["d", "t"], "t", "Brot", "die Brote"]]}]}, {"id": "m2", "title": "i oder ie?", "strat": "S", "goal": "Ich erkenne das lange i in der offenen Silbe und schreibe es als ie.", "rule": ["Schwinge das Wort in Silben: Frie-den, schwie-rig, rie-chen.", "Endet die erste Silbe mit dem Vokal (offene Silbe) und klingt das i lang, schreibst du ie.", "Klingt das i kurz (Kis-te, bil-lig), schreibst du i.", "Merkwörter mit langem i ohne e: Tiger, Kino, Bibel, Krise, Igel; ihr, ihn, ihm."], "parts": [{"id": "m2a", "kind": "choice", "title": "A  i oder ie?", "items": [["Nach dem Streit herrscht wieder Fr_den.", ["i", "ie"], "ie", "Frieden", "Frie-den: offene Silbe, langes i"], ["Diese Aufgabe ist schw_rig.", ["i", "ie"], "ie", "schwierig", "schwie-rig"], ["Bitte schl_ß die Tür!", ["i", "ie"], "ie", "schließ", "schlie-ßen"], ["Der Kuchen r_cht lecker.", ["i", "ie"], "ie", "riecht", "rie-chen"], ["Die B_ne sammelt Nektar.", ["i", "ie"], "ie", "Biene", "Bie-ne"], ["Der Vogel fl_gt davon.", ["i", "ie"], "ie", "fliegt", "flie-gen"], ["Ich schaue in den Sp_gel.", ["i", "ie"], "ie", "Spiegel", "Spie-gel"], ["Der T_ger schleicht durch das Gras.", ["i", "ie"], "i", "Tiger", "Merkwort!"], ["Am Samstag gehen wir ins K_no.", ["i", "ie"], "i", "Kino", "Merkwort!"], ["Die Hose war sehr b_llig.", ["i", "ie"], "i", "billig", "bil-lig: kurzes i"], ["Die K_ste ist schwer.", ["i", "ie"], "i", "Kiste", "Kis-te: kurzes i"], ["Wir sp_len im Hof Fußball.", ["i", "ie"], "ie", "spielen", "spie-len"], ["Ein Br_f liegt im Kasten.", ["i", "ie"], "ie", "Brief", "die Brie-fe"], ["Ich habe heute v_l Zeit.", ["i", "ie"], "ie", "viel", "Merkwort: viel"]]}, {"id": "m2b", "kind": "input", "title": "B  Wortfamilie Frieden – schwierig", "items": [["der Frieden → ganz ______ (Adjektiv mit -lich)", "friedlich", "Frieden → fried-lich"], ["der Frieden → zu______ (glücklich, satt)", "zufrieden", "zu + frieden"], ["schwierig → die ______ (Nomen mit -keit)", "Schwierigkeit", "schwierig + keit, Nomen groß"], ["schließen → das ______ (es sitzt an der Tür)", "Schloss", "Achtung: kurzes o, ss"], ["riechen → er ______ an der Blume", "riecht", "rie-chen → er riecht"], ["fliegen → der ______ (die Reise mit dem Flugzeug)", "Flug", "Achtung: kein ie – der Flug"]]}]}, {"id": "m3", "title": "Doppelt oder nicht? ck, tz, ß", "strat": "S", "goal": "Ich verdopple nur nach kurzem, betontem Vokal – und nur, wenn ich danach genau einen Konsonanten höre.", "rule": ["Silbenhäuschen: Ist die erste Silbe geschlossen und der Vokal kurz, steht im Silbengelenk ein Doppelkonsonant: bil-lig, hof-fen, pas-sen.", "Statt kk schreibt man ck, statt zz schreibt man tz: kni-cken, Kat-ze.", "Kein Verdoppeln, kein ck, kein tz nach langem Vokal (Gras, Brezel), nach Zwielaut (geizig, Heizung) und wenn schon zwei Konsonanten folgen (krank, Quark, Pilz).", "Nach langem Vokal und Zwielaut wird der stimmlose s-Laut ß: groß, heiß, fleißig."], "parts": [{"id": "m3a", "kind": "choice", "title": "A  Entscheide.", "items": [["Die Äpfel sind heute bi_ig.", ["l", "ll"], "ll", "billig", "bil-lig: kurzes i"], ["Das Pferd frisst Gra_.", ["s", "ss"], "s", "Gras", "langes a: die Grä-ser"], ["Der Schuh pa_t gut.", ["s", "ss"], "ss", "passt", "pas-sen → passt"], ["Du darfst den Ast nicht kni_en.", ["k", "ck"], "ck", "knicken", "kni-cken: kurzes i"], ["Die kran_e Frau geht zum Arzt.", ["k", "ck"], "k", "kranke", "n + k: schon zwei Konsonanten"], ["Zum Frühstück esse ich Quar_.", ["k", "ck"], "k", "Quark", "r + k: schon zwei Konsonanten"], ["Der Mann ist sehr gei_ig.", ["z", "tz"], "z", "geizig", "Zwielaut ei: nie tz"], ["Die Kat_e schnurrt.", ["z", "tz"], "tz", "Katze", "Kat-ze: kurzes a"], ["Im Winter läuft die Hei_ung.", ["z", "tz"], "z", "Heizung", "Zwielaut ei: nie tz"], ["Die Schne_e kriecht langsam.", ["k", "ck"], "ck", "Schnecke", "Schne-cke: kurzes e"], ["Wir backen eine Bre_el.", ["z", "tz"], "z", "Brezel", "Bre-zel: langes e"], ["Der Bä_er backt Brot.", ["k", "ck"], "ck", "Bäcker", "Bä-cker: kurzes ä"], ["Im Wald wachsen Pil_e.", ["z", "tz"], "z", "Pilze", "l + z: schon zwei Konsonanten"], ["Der Pirat sucht einen Scha_.", ["z", "tz"], "tz", "Schatz", "die Schät-ze"], ["Danke für das Geschen_!", ["k", "ck"], "k", "Geschenk", "n + k: schon zwei Konsonanten"], ["Mein Bruder ist flei_ig.", ["s", "ss", "ß"], "ß", "fleißig", "Zwielaut ei + stimmloses s → ß"], ["Nach dem Regen ist die Wiese na_.", ["s", "ss", "ß"], "ss", "nass", "kurzes a: nas-se Wiese"], ["Im Sommer ist es oft hei_.", ["s", "ss", "ß"], "ß", "heiß", "Zwielaut ei → ß"]]}]}, {"id": "m4", "title": "Wortfamilien und Merkwörter mit h", "strat": "A", "goal": "Ich weiß: Der Wortstamm bleibt in der ganzen Wortfamilie gleich. Wörter mit Dehnungs-h präge ich mir ein.", "rule": ["Wortstamm suchen: hoffen – Hoffnung – hoffentlich; passen – passt – der Pass.", "Was im Stamm steht, bleibt: Lohn – belohnen – belohnt – Belohnung (immer mit h).", "Das Dehnungs-h kann man nicht hören. Es steht nur vor l, m, n, r: Lohn, nehmen, fühlen, Uhr.", "Die meisten Wörter haben kein Dehnungs-h: böse, Wut, Flügel, Schule, Name."], "parts": [{"id": "m4a", "kind": "input", "title": "A  Bilde das passende Wort.", "items": [["hoffen → die ______ (Nomen mit -nung)", "Hoffnung", "Stamm hoff- bleibt"], ["passen → der Rock ______ (er/sie/es-Form)", "passt", "Stamm pass- bleibt"], ["belohnen → die ______ (Nomen mit -ung)", "Belohnung", "Stamm lohn- mit h"], ["belohnen → sie ______ ihn (er/sie/es-Form)", "belohnt", "Stamm lohn- + Endung -t"], ["das Glück → ganz ______ (Adjektiv mit -lich)", "glücklich", "Adjektiv: klein"], ["die Kraft → ______ (Adjektiv mit -ig)", "kräftig", "a → ä, k bleibt"], ["der Kreis → das Flugzeug um______ die Stadt", "kreist", "Kreis → umkreisen → umkreist"], ["knicken → er ______ den Zweig", "knickt", "Stamm knick- bleibt"], ["küssen → sie ______ ihr Baby", "küsst", "Stamm küss- bleibt"], ["kämpfen → der ______ (Nomen)", "Kampf", "ä ← a"]]}, {"id": "m4b", "kind": "choice", "title": "B  h oder kein h?", "items": [["Lo_n", ["h", "–"], "h", "Lohn", "Merkwort mit h"], ["bö_se", ["h", "–"], "–", "böse", "ohne h"], ["fü_len", ["h", "–"], "h", "fühlen", "Merkwort mit h"], ["Schu_le", ["h", "–"], "–", "Schule", "ohne h"], ["Wu_t", ["h", "–"], "–", "Wut", "ohne h"], ["Za_l", ["h", "–"], "h", "Zahl", "Merkwort mit h"], ["Flü_gel", ["h", "–"], "–", "Flügel", "ohne h"], ["wo_nen", ["h", "–"], "h", "wohnen", "Merkwort mit h"], ["Na_me", ["h", "–"], "–", "Name", "ohne h"], ["U_r", ["h", "–"], "h", "Uhr", "Merkwort mit h"], ["ne_men", ["h", "–"], "h", "nehmen", "Merkwort mit h"], ["Ho_se", ["h", "–"], "–", "Hose", "ohne h"]]}]}, {"id": "m5", "title": "Groß oder klein?", "strat": "R", "goal": "Ich finde den Kern einer Nominalgruppe und schreibe ihn groß. Verben und Adjektive schreibe ich klein.", "rule": ["Großgeschrieben wird der Kern einer Nominalgruppe: die kleine Glocke, frisches Wasser, große Hoffnung.", "Probe: Kann ich ein Adjektiv davorsetzen (die laute Glocke, viel Glück)? Dann ist das Wort ein Kern → groß.", "Verben (wir donnern, er verhält sich) und Adjektive (glücklich, ganz ruhig) bleiben klein – außer am Satzanfang.", "Wörter mit -ung, -heit, -keit, -nis sind immer Nomen: Hoffnung, Schwierigkeit, Ergebnis."], "parts": [{"id": "m5a", "kind": "case", "title": "A  Welche Wörter müssen großgeschrieben werden? Tippe sie an.", "items": [["Die kleine glocke läutet laut.", ["glocke"]], ["Wir trinken frisches wasser aus der schale.", ["wasser", "schale"]], ["Gleich wird es blitzen und donnern.", []], ["Unser kater kann kräftig kratzen.", ["kater"]], ["Sie hat große hoffnung auf gutes wetter.", ["hoffnung", "wetter"]], ["Das war für mich keine schwierigkeit.", ["schwierigkeit"]], ["Heute habe ich viel glück und bin glücklich.", ["glück"]], ["Morgen will ich meine oma anrufen und lange telefonieren.", ["oma"]], ["Die freude über die belohnung war groß.", ["freude", "belohnung"]], ["Der tiger verhält sich im käfig ganz ruhig.", ["tiger", "käfig"]]]}, {"id": "m5b", "kind": "input", "title": "B  Mache aus dem Wort ein Nomen mit -ung, -heit, -keit oder -nis.", "items": [["ordnen → die ______", "Ordnung", "-ung"], ["frei → die ______", "Freiheit", "-heit"], ["gesund → die ______", "Gesundheit", "-heit"], ["ewig → die ______", "Ewigkeit", "-keit"], ["erleben → das ______", "Erlebnis", "-nis"], ["wohnen → die ______", "Wohnung", "-ung, mit h"], ["freundlich → die ______", "Freundlichkeit", "-keit"], ["kreuzen → die ______", "Kreuzung", "-ung, eu + z"]]}]}], "diktat": [["Die Biene fliegt zur Blüte.", "fliegt", "S"], ["Der Schatz liegt tief im Sand.", "Schatz", "S"], ["Wir freuen uns auf die Belohnung.", "Belohnung", "M"], ["Der Bäcker hat frische Brezeln.", "Brezeln", "S"], ["Die Wanderer sind glücklich.", "glücklich", "R"], ["Das ist eine schwierige Frage.", "schwierige", "S"], ["Die Katze kratzt am Baum.", "kratzt", "A"], ["Mein Freund ist kräftig.", "kräftig", "A"], ["Der Kran hebt das Dach.", "Kran", "S"], ["Wir hoffen auf Schnee.", "hoffen", "S"], ["Die Hose passt nicht mehr.", "passt", "A"], ["Das Pferd frisst Gras.", "Gras", "W"], ["Die Schnecke kriecht über den Weg.", "Schnecke", "S"], ["Alle Menschen wünschen sich Frieden.", "Frieden", "S"], ["Mein Onkel ist ziemlich geizig.", "geizig", "S"], ["Wir haben die Kreuzung erreicht.", "Kreuzung", "R"]], "texts": [{"id": "t1", "title": "Auf den Gipfel", "text": "Am Mor|gen klet|tern wir auf den Gip|fel. Der Weg ist stei|nig und schwie|rig. Mein Bru|der ist kräf|tig und klet|tert schnell. Ich bin ein biss|chen lang|sa|mer. O|ben weht ein kal|ter Wind. Wir pa|cken un|se|re Brot|zeit aus: Kä|se, Äp|fel und Ku|chen. Von hier o|ben sieht man die Glo|cke der klei|nen Kir|che im Tal. Sie läu|tet ge|nau um zwölf Uhr. Wir sind glück|lich und sehr zu|frie|den."}, {"id": "t2", "title": "Kater Moritz", "text": "Un|ser Ka|ter Mo|ritz liebt die Ru|he. Am liebs|ten liegt er auf der war|men Hei|zung. Doch wenn ein Vo|gel im Gar|ten singt, springt er so|fort auf. Er schleicht lei|se ü|ber die Wie|se und duckt sich hin|ter die He|cke. Mit sei|nen Kral|len kann er kräf|tig krat|zen. A|ber den Vo|gel fängt er nie. Der fliegt ein|fach weg. Dann kommt Mo|ritz zu|rück, riecht an sei|nem Napf und frisst ge|müt|lich sein Fut|ter."}, {"id": "t3", "title": "Ein schwieriger Tag", "text": "Heu|te ist ein schwie|ri|ger Tag. Ich muss ei|ne Prü|fung schrei|ben und bin sehr auf|ge|regt. Mei|ne Mut|ter sagt: „Ich hof|fe, du hast gut ge|lernt.“ Ich ha|be die Hoff|nung nicht auf|ge|ge|ben. In der Schu|le geht al|les gut. Am Nach|mit|tag be|kom|me ich ei|ne Be|loh|nung: ein Eis mit Scho|ko|la|de. Das passt gut zu die|sem Tag. A|bends ist es im Haus ganz fried|lich. Ich bin mü|de und zu|frie|den."}]};
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SYM = {S:'◡', W:'◡→', A:'⚡', M:'M', R:'R'};
+const badge = k => `<span class="badge" title="${esc(DATA.strat[k])}">${SYM[k]}</span>`;
+
+// ---------- Speicher (nur dieser Browser)
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('drt5-' + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('drt5-' + k, JSON.stringify(v)); } catch(e){} }
+};
+let results = store.get('results', {});   // itemId -> 1 (beim ersten Versuch richtig) | 0
+const saveRes = (id, v) => { if (!(id in results)) { results[id] = v; store.set('results', results); updateScore(); } };
+
+// ---------- Sprachausgabe
+let voice = null;
+const pickVoice = () => { const vs = speechSynthesis.getVoices(); voice = vs.find(v => /de(-|_)DE/i.test(v.lang)) || vs.find(v => /^de/i.test(v.lang)) || null; };
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text, rate){
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; u.rate = rate || 0.85; if (voice) u.voice = voice;
+  speechSynthesis.speak(u);
+}
+const spkBtn = t => `<button class="spk" data-say="${esc(t)}" aria-label="Vorlesen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>`;
+
+// ---------- Navigation
+const views = [{id:'start', t:'Start'}, ...DATA.modules.map((m,i) => ({id:m.id, t:(i+1)+' '+m.title})), {id:'diktat', t:'6 Hördiktat'}, {id:'lesen', t:'7 Lautlese-Tutor'}];
+function itemsOf(mid){
+  if (mid === 'diktat') return DATA.diktat.map((_,i) => 'd'+i);
+  const m = DATA.modules.find(x => x.id === mid); if (!m) return [];
+  return m.parts.flatMap(p => p.items.map((_,i) => p.id+'-'+i));
+}
+function updateScore(){
+  const el = $('#score'); if (!el) return;
+  const ids = itemsOf(el.dataset.m); const done = ids.filter(i => i in results).length; const ok = ids.filter(i => results[i] === 1).length;
+  el.innerHTML = `<b>Dein Stand:</b> <span>${done} von ${ids.length} bearbeitet</span><span>${ok} beim ersten Versuch richtig</span>`;
+}
+function scoreBox(mid){ return `<div class="score" id="score" data-m="${mid}"></div>`; }
+
+function renderNav(cur){
+  $('#nav').innerHTML = views.map(v => `<a href="#${v.id}" aria-current="${v.id===cur}">${esc(v.t)}</a>`).join('');
+  const act = document.querySelector('nav a[aria-current=true]'); if (act) { const n = $('#nav'); n.scrollLeft = act.offsetLeft - 20; }
+}
+
+// ---------- Start
+function startView(){
+  const cards = DATA.modules.map((m,i) => {
+    const ids = itemsOf(m.id); const ok = ids.filter(x => results[x] === 1).length; const done = ids.filter(x => x in results).length;
+    return `<a class="card" href="#${m.id}">${badge(m.strat)}<b>${i+1}. ${esc(m.title)}</b><span class="goal">${done}/${ids.length} bearbeitet</span><div class="bar"><i style="width:${Math.round(100*ok/ids.length)}%"></i></div></a>`;
+  }).join('');
+  const dk = itemsOf('diktat'), dok = dk.filter(x => results[x] === 1).length;
+  return `<h2>Hallo! Hier trainierst du.</h2>
+  <p>Jede Aufgabe hat ein Zeichen. Es sagt dir, wie du das Wort prüfen kannst:</p>
+  <ul style="list-style:none;padding:0">${Object.keys(DATA.strat).map(k => `<li style="margin:6px 0">${badge(k)} ${esc(DATA.strat[k])}</li>`).join('')}</ul>
+  <div class="cards">${cards}
+   <a class="card" href="#diktat">${badge('S')}<b>6. Hördiktat</b><span class="goal">${dk.filter(x=>x in results).length}/${dk.length} bearbeitet</span><div class="bar"><i style="width:${Math.round(100*dok/dk.length)}%"></i></div></a>
+   <a class="card" href="#lesen"><span class="badge">▶</span><b>7. Lautlese-Tutor</b><span class="goal">Laut lesen, Zeit messen, besser werden</span></a></div>
+  <p class="note">Dein Fortschritt wird nur in diesem Browser gespeichert. <button id="reset" class="spk" style="font-size:15px">Alles zurücksetzen</button></p>`;
+}
+
+// ---------- Module
+function moduleView(m){
+  let n = 0;
+  const parts = m.parts.map(p => {
+    const items = p.items.map((it, i) => {
+      n++; const id = p.id + '-' + i;
+      if (p.kind === 'choice'){
+        const [s, opts, ans, word] = it;
+        const full = s.includes(' ') ? s.replace('_', ans === '–' ? '' : ans) : word;
+        const [a, b] = s.split('_');
+        return `<div class="item" data-id="${id}" data-kind="choice"><span class="nr">${n}</span><span class="sent">${esc(a)}<span class="gap">?</span>${esc(b)}</span>
+          <div class="row">${opts.map(o => `<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}${spkBtn(full)}</div><div class="fb"></div></div>`;
+      }
+      if (p.kind === 'input'){
+        const [s] = it;
+        return `<div class="item" data-id="${id}" data-kind="input"><span class="nr">${n}</span><span class="sent">${esc(s)}</span>
+          <div class="row"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Antwort ${n}"><button class="chk">Prüfen</button></div><div class="fb"></div></div>`;
+      }
+      if (p.kind === 'case'){
+        const [s] = it; const words = s.replace(/[.!?]$/, '').split(' ');
+        const end = s.match(/[.!?]$/) ? s.slice(-1) : '';
+        return `<div class="item" data-id="${id}" data-kind="case"><span class="nr">${n}</span><span class="sent">${words.map((w,j) => j===0 ? esc(w) : `<span class="w" data-w="${esc(w)}" tabindex="0" role="button">${esc(w)}</span>`).join(' ')}${end}</span>
+          <div class="row"><button class="chk">Prüfen</button>${spkBtn(s)}</div><div class="fb"></div></div>`;
+      }
+    }).join('');
+    return `<h3>${esc(p.title)}</h3>${items}`;
+  }).join('');
+  return `<h2>${badge(m.strat)}${esc(m.title)}</h2><p class="goal">${esc(m.goal)}</p>
+   <details class="rule" open><summary>Tipp: So prüfst du</summary><ul>${m.rule.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details>
+   ${parts}${scoreBox(m.id)}`;
+}
+function findItem(id){
+  for (const m of DATA.modules) for (const p of m.parts){ const [pid, i] = [p.id, +id.split('-').pop()]; if (id.startsWith(pid + '-')) return {p, it:p.items[i]}; }
+  return null;
+}
+const tries = {};
+
+// ---------- Hördiktat
+function diktatView(){
+  const items = DATA.diktat.map(([s, w, k], i) => {
+    const gapS = s.replace(w, '<span class="gap">?</span>');
+    return `<div class="item" data-id="d${i}" data-kind="diktat"><span class="nr">${i+1}</span><span class="sent">${gapS.split('<span class="gap">?</span>').map(esc).join('<span class="gap">?</span>')}</span>
+      <div class="row">${spkBtn(s)}<button class="spk slow" data-say="${esc(w)}" aria-label="Nur das Wort langsam">langsam</button><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Wort ${i+1}"><button class="chk">Prüfen</button></div><div class="fb"></div></div>`;
+  }).join('');
+  return `<h2>${badge('S')}Hördiktat</h2><p class="goal">Höre den Satz. Schreibe das fehlende Wort. Sprich es dabei leise in Silben mit.</p>
+  <p class="note">Tippe auf den Lautsprecher. Mit „langsam“ hörst du nur das Wort.</p>${items}${scoreBox('diktat')}`;
+}
+
+// ---------- Prüfen
+function check(item){
+  const id = item.dataset.id, kind = item.dataset.kind, fb = item.querySelector('.fb');
+  tries[id] = (tries[id] || 0) + 1;
+  let ans, hint, ok, given;
+  if (kind === 'diktat'){ const d = DATA.diktat[+id.slice(1)]; ans = d[1]; hint = DATA.strat[d[2]] + ' – sprich es in Silben: ' + syl(ans); }
+  else { const f = findItem(id); ans = f.it[1]; hint = f.it[2]; }
+  if (kind === 'case'){
+    const f = findItem(id); const need = f.it[1]; let all = true;
+    item.querySelectorAll('.w').forEach(w => { const cap = w.classList.contains('cap'); const should = need.includes(w.dataset.w); w.classList.remove('ok','bad'); if (cap !== should){ all = false; w.classList.add('bad'); } else if (should) w.classList.add('ok'); });
+    ok = all;
+    if (ok){ fb.className = 'fb ok'; fb.textContent = need.length ? 'Richtig! Kern der Nominalgruppe: ' + need.map(cap1).join(', ') : 'Richtig! Hier gibt es kein Nomen – blitzen und donnern sind Verben.'; }
+    else { fb.className = 'fb ' + (tries[id] > 1 ? 'bad' : 'hint'); fb.textContent = tries[id] > 1 ? ('Groß: ' + (need.length ? need.map(cap1).join(', ') : 'kein Wort') + '. Prüfe mit einem Adjektiv: die laute …?') : 'Noch nicht ganz. Rot markierte Wörter prüfen: Kann ein Adjektiv davor stehen?'; }
+    saveRes(id, ok && tries[id] === 1 ? 1 : 0); return;
+  }
+  const inp = item.querySelector('input'); given = inp.value.trim();
+  if (!given) return;
+  ok = given === ans;
+  inp.classList.toggle('ok', ok); inp.classList.toggle('bad', !ok);
+  if (ok){ fb.className = 'fb ok'; fb.textContent = 'Richtig!'; const g = item.querySelector('.gap'); if (g){ g.textContent = ans; g.classList.add('ok'); } inp.disabled = true; item.querySelector('.chk').disabled = true; }
+  else if (given.toLowerCase() === ans.toLowerCase()){ fb.className = 'fb hint'; fb.textContent = 'Fast! Achte auf Groß- oder Kleinschreibung.'; }
+  else if (tries[id] === 1){ fb.className = 'fb hint'; fb.textContent = 'Tipp: ' + hint; }
+  else { fb.className = 'fb bad'; fb.textContent = 'Richtig ist: ' + ans + '. Schreibe es noch einmal ab.'; }
+  saveRes(id, ok && tries[id] === 1 ? 1 : 0);
+}
+function choose(item, btn){
+  const id = item.dataset.id, f = findItem(id), [, , ans, word, hint] = f.it, fb = item.querySelector('.fb');
+  tries[id] = (tries[id] || 0) + 1; const ok = btn.dataset.o === ans;
+  if (ok){
+    btn.classList.add('ok'); item.querySelectorAll('.opt').forEach(b => b.disabled = true);
+    const g = item.querySelector('.gap'); g.textContent = ans === '–' ? '·' : ans; g.classList.add('ok');
+    fb.className = 'fb ok'; fb.textContent = 'Richtig: ' + word + (tries[id] > 1 ? '' : ' – super!');
+  } else {
+    btn.classList.add('bad'); btn.disabled = true; item.classList.add('shake'); setTimeout(() => item.classList.remove('shake'), 600);
+    fb.className = 'fb hint'; fb.textContent = 'Tipp: ' + hint;
+  }
+  saveRes(id, ok && tries[id] === 1 ? 1 : 0);
+}
+const cap1 = w => w.charAt(0).toUpperCase() + w.slice(1);
+function syl(w){
+  for (const t of DATA.texts){ const m = t.text.split(/\s+/).find(x => x.replace(/\|/g,'').replace(/[^\wäöüÄÖÜß]/g,'') === w); if (m) return m.replace(/[^\wäöüÄÖÜß|]/g,'').split('|').join('-'); }
+  return w;
+}
+
+// ---------- Lautlese-Tutor
+let L = {text: DATA.texts[0].id, sylOn: true, mode: null, t0: 0, timer: null, rec: null, ptr: 0, words: []};
+const norm = w => w.toLowerCase().replace(/\|/g,'').replace(/[^a-zäöüß0-9]/g,'');
+const NUM = {'12':'zwölf','1':'ein'};
+function lesenView(){
+  const t = DATA.texts.find(x => x.id === L.text);
+  const tokens = t.text.split(/\s+/);
+  L.words = tokens.map(norm);
+  const html = tokens.map((tk, i) => {
+    const sy = tk.split('|').map((s, j) => `<span class="s${j%2}">${esc(s)}</span>`).join('');
+    return `<span class="tw" data-i="${i}">${sy}</span>`;
+  }).join(' ');
+  const hist = store.get('hist', []).filter(h => h.t === t.id).slice(-8);
+  const hasRec = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  return `<h2><span class="badge">▶</span>Lautlese-Tutor</h2>
+  <p class="goal">Lies den Text laut vor – dreimal pro Woche, je 15 Minuten. Lies denselben Text mehrmals: Du wirst schneller und genauer.</p>
+  <div class="panel">${DATA.texts.map(x => `<button class="pick ${x.id===t.id?'main':''}" data-t="${x.id}">${esc(x.title)}</button>`).join('')}</div>
+  <div class="panel">
+    <button id="syl" aria-pressed="${L.sylOn}">${L.sylOn ? 'Silbenfarben aus' : 'Silbenfarben an'}</button>
+    <button id="model">Vorlesen lassen</button>
+    <button id="mic" class="main" ${hasRec ? '' : 'disabled'}>Ich lese mit Mikrofon</button>
+    <button id="tandem">Lesen mit Partner</button>
+    <span class="clock" id="clock">0:00</span>
+  </div>
+  <div class="live" id="live">${hasRec ? '' : 'Spracherkennung gibt es in diesem Browser nicht – nutze „Lesen mit Partner“.'}</div>
+  <div class="text ${L.sylOn ? 'syl' : ''}" id="txt">${html}</div>
+  <div id="result"></div>
+  <h3>Mein Leseprotokoll: ${esc(t.title)}</h3>
+  ${hist.length ? `<table><thead><tr><th>Datum</th><th>Art</th><th class="n">Zeit</th><th class="n">Fehler</th><th class="n">WKPM</th></tr></thead><tbody>${hist.map(h => `<tr><td>${esc(h.d)}</td><td>${esc(h.m)}</td><td class="n">${esc(h.s)} s</td><td class="n">${esc(h.e)}</td><td class="n">${esc(h.w)}</td></tr>`).join('')}</tbody></table>` : '<p class="goal">Noch keine Messung. Starte mit dem Mikrofon oder mit einem Partner.</p>'}
+  <p class="note"><b>WKPM</b> = richtig gelesene Wörter pro Minute. Mit Mikrofon: Grün = erkannt, Orange = übersprungen oder nicht erkannt. Mit Partner: Der Partner tippt jedes falsch gelesene Wort an.<br>
+  Datenschutz: Die Spracherkennung des Browsers (z. B. Chrome) schickt die Aufnahme an den Browser-Anbieter. Im Unterricht deshalb nur mit Einverständnis nutzen – sonst „Lesen mit Partner“.</p>`;
+}
+function tick(){ const s = Math.floor((Date.now() - L.t0) / 1000); $('#clock').textContent = Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+function startTimer(){ L.t0 = Date.now(); clearInterval(L.timer); L.timer = setInterval(tick, 250); }
+function markNext(){ document.querySelectorAll('.tw.next').forEach(e => e.classList.remove('next')); const e = document.querySelector(`.tw[data-i="${L.ptr}"]`); if (e) e.classList.add('next'); }
+function hear(word){
+  const w = NUM[word] || norm(word); if (!w) return;
+  for (let j = L.ptr; j < Math.min(L.ptr + 4, L.words.length); j++){
+    if (L.words[j] === w){
+      for (let k = L.ptr; k < j; k++) document.querySelector(`.tw[data-i="${k}"]`).classList.add('skip');
+      document.querySelector(`.tw[data-i="${j}"]`).classList.add('read'); L.ptr = j + 1; markNext();
+      if (L.ptr >= L.words.length) stopRead();
+      return;
+    }
+  }
+}
+function startMic(){
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  resetText(); L.mode = 'Mikrofon'; L.ptr = 0; markNext();
+  const rec = new R(); rec.lang = 'de-DE'; rec.continuous = true; rec.interimResults = true; L.rec = rec;
+  let done = 0;
+  rec.onresult = ev => {
+    let interim = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++){
+      const r = ev.results[i];
+      if (r.isFinal && i >= done){ r[0].transcript.trim().split(/\s+/).forEach(hear); done = i + 1; }
+      else if (!r.isFinal) interim += r[0].transcript;
+    }
+    $('#live').textContent = interim ? 'Ich höre: ' + interim : '';
+  };
+  rec.onerror = e => {
+    const msg = e.error === 'not-allowed' || e.error === 'service-not-allowed'
+      ? 'Das Mikrofon ist hier gesperrt. Öffne die Datei direkt im Browser (Chrome oder Edge) oder nutze „Lesen mit Partner“.'
+      : 'Spracherkennung: ' + e.error;
+    $('#live').textContent = msg; stopRead(true);
+  };
+  rec.onend = () => { if (L.mode === 'Mikrofon' && L.rec) { try { rec.start(); } catch(e){} } };
+  try { rec.start(); startTimer(); $('#mic').textContent = 'Fertig'; $('#live').textContent = 'Lies jetzt laut vor.'; }
+  catch(e){ $('#live').textContent = 'Mikrofon nicht verfügbar – nutze „Lesen mit Partner“.'; L.mode = null; }
+}
+function startTandem(){
+  resetText(); L.mode = 'Partner'; $('#txt').classList.add('tandem'); startTimer();
+  $('#tandem').textContent = 'Fertig'; $('#live').textContent = 'Lies laut. Dein Partner tippt falsch gelesene Wörter an.';
+}
+function stopRead(silent){
+  clearInterval(L.timer);
+  const secs = Math.max(1, Math.round((Date.now() - L.t0) / 1000)), mode = L.mode;
+  if (L.rec){ const r = L.rec; L.rec = null; try { r.stop(); } catch(e){} }
+  L.mode = null; $('#mic').textContent = 'Ich lese mit Mikrofon'; $('#tandem').textContent = 'Lesen mit Partner'; $('#txt').classList.remove('tandem');
+  document.querySelectorAll('.tw.next').forEach(e => e.classList.remove('next'));
+  if (silent || !mode) return;
+  let correct, errors;
+  if (mode === 'Mikrofon'){ correct = document.querySelectorAll('.tw.read').length; errors = L.words.length - correct; }
+  else { errors = document.querySelectorAll('.tw.err').length; correct = L.words.length - errors; }
+  const wkpm = Math.round(correct / (secs / 60));
+  const h = store.get('hist', []); h.push({t:L.text, d:new Date().toLocaleDateString('de-DE'), m:mode, s:secs, e:errors, w:wkpm}); store.set('hist', h);
+  render();
+  $('#result').innerHTML = `<p class="res"><b>${wkpm} Wörter pro Minute</b> richtig gelesen · ${secs} Sekunden · ${errors} ${mode === 'Mikrofon' ? 'nicht erkannt' : 'Fehler'}</p><p class="goal">Lies die markierten Wörter noch einmal langsam in Silben. Dann lies den ganzen Text noch einmal.</p>`;
+}
+function resetText(){ document.querySelectorAll('.tw').forEach(e => e.classList.remove('read','skip','err','next')); $('#result').innerHTML = ''; }
+
+// ---------- Render & Ereignisse
+function render(){
+  const id = (location.hash || '#start').slice(1);
+  const cur = views.find(v => v.id === id) ? id : 'start';
+  renderNav(cur);
+  const m = DATA.modules.find(x => x.id === cur);
+  $('#view').innerHTML = cur === 'start' ? startView() : cur === 'diktat' ? diktatView() : cur === 'lesen' ? lesenView() : moduleView(m);
+  updateScore();
+}
+window.addEventListener('hashchange', () => { if (L.mode) stopRead(true); render(); window.scrollTo(0,0); });
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, .w, .tw'); if (!t) return;
+  if (t.dataset.say){ speak(t.dataset.say, t.classList.contains('slow') ? 0.6 : 0.85); return; }
+  const item = t.closest('.item');
+  if (t.classList.contains('opt')) return choose(item, t);
+  if (t.classList.contains('chk')) return check(item);
+  if (t.classList.contains('w')){ t.classList.toggle('cap'); t.textContent = t.classList.contains('cap') ? cap1(t.dataset.w) : t.dataset.w; t.classList.remove('ok','bad'); return; }
+  if (t.classList.contains('tw')){ if (L.mode === 'Partner') t.classList.toggle('err'); return; }
+  if (t.id === 'reset'){ results = {}; store.set('results', results); store.set('hist', []); render(); return; }
+  if (t.classList.contains('pick')){ L.text = t.dataset.t; render(); return; }
+  if (t.id === 'syl'){ L.sylOn = !L.sylOn; $('#txt').classList.toggle('syl', L.sylOn); t.textContent = L.sylOn ? 'Silbenfarben aus' : 'Silbenfarben an'; t.setAttribute('aria-pressed', L.sylOn); return; }
+  if (t.id === 'model'){ const tx = DATA.texts.find(x => x.id === L.text).text.replace(/\|/g,''); speak(tx, 0.8); return; }
+  if (t.id === 'mic'){ L.mode === 'Mikrofon' ? stopRead() : (L.mode ? null : startMic()); return; }
+  if (t.id === 'tandem'){ L.mode === 'Partner' ? stopRead() : (L.mode ? null : startTandem()); return; }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches('.item input')) check(e.target.closest('.item'));
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.w')){ e.preventDefault(); e.target.click(); }
+});
+render();
+}
+</script>
+</body>
+</html>
